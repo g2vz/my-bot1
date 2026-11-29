@@ -1,4 +1,7 @@
+require("dotenv").config();
+
 const { Client, GatewayIntentBits } = require("discord.js");
+const pingCommand = require("./ping");
 
 const client = new Client({
     intents: [
@@ -13,25 +16,17 @@ client.once("ready", () => {
     console.log(`✅ Bot is online: ${client.user.tag}`);
 });
 
-// تجربة استقبال الرسائل
-client.on("messageCreate", (message) => {
-    // تجاهل رسائل البوتات
+// استقبال الكوماندات
+client.on("messageCreate", async (message) => {
     if (message.author.bot) return;
 
-    // أمر التجربة !ping
-    if (message.content.toLowerCase() === "!ping") {
-        message.reply(`🏓 Pong! | Ping: ${client.ws.ping}ms`);
+    if (message.content.toLowerCase() === `!${pingCommand.name}`) {
+        await pingCommand.execute(message, client);
     }
 });
 
 // تشغيل البوت
-async function startBot() {
-    if (!process.env.DISCORD_TOKEN) {
-        console.log("❌ DISCORD_TOKEN is missing!");
-        return;
-    }
-
-    await client.login(process.env.DISCORD_TOKEN);
-}
-
-module.exports = { client, startBot };
+client.login(process.env.DISCORD_TOKEN)
+    .catch(error => {
+        console.error("❌ Failed to login:", error);
+    });
