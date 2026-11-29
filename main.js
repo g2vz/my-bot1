@@ -1,7 +1,7 @@
 require("dotenv").config();
 
 const { Client, GatewayIntentBits } = require("discord.js");
-const pingCommand = require("./ping");
+const ping = require("./ping");
 
 const client = new Client({
     intents: [
